@@ -14,7 +14,7 @@ env:
 
 jobs:
   release:
-    name: Publish a signed APK
+    name: Publish a signed APK and bundle
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -55,9 +55,9 @@ jobs:
           PASSWORDS_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           PASSWORDS_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           PASSWORDS_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: ./gradlew assembleRelease
+        run: ./gradlew assembleRelease bundleRelease
 
-      - name: The APK is signed with pasaporte-android's key
+      - name: The APK and the bundle are signed with pasaporte-android's key
         run: |
           apk="reloj-${GITHUB_REF_NAME#v}.apk"
           mv app/build/outputs/apk/release/app-release.apk "$apk"
@@ -69,7 +69,21 @@ jobs:
             echo "::error::$apk is signed with '$fingerprint', not pasaporte-android's key."
             exit 1
           fi
-          echo "APK=$apk" >> "$GITHUB_ENV"
+          # The bundle is what Google Play takes, on the Wear OS form factor of
+          # pasaporte-android's listing.
+          aab="reloj-${GITHUB_REF_NAME#v}.aab"
+          mv app/build/outputs/bundle/release/app-release.aab "$aab"
+          sha256sum "$aab" > "$aab.sha256"
+          bundle=$(keytool -printcert -jarfile "$aab" \
+            | sed -n 's/.*SHA256: //p' | head -1 | tr -d ':' | tr 'A-F' 'a-f')
+          if [ "$bundle" != "$CERTIFICATE_SHA256" ]; then
+            echo "::error::$aab is signed with '$bundle', not pasaporte-android's key."
+            exit 1
+          fi
+          {
+            echo "APK=$apk"
+            echo "AAB=$aab"
+          } >> "$GITHUB_ENV"
 
       - name: Publish
         env:
@@ -82,7 +96,7 @@ jobs:
           $CERTIFICATE_SHA256
           \`\`\`
           NOTES
-          gh release create "$GITHUB_REF_NAME" "$APK" "$APK.sha256" \
+          gh release create "$GITHUB_REF_NAME" "$APK" "$APK.sha256" "$AAB" "$AAB.sha256" \
             --title "$GITHUB_REF_NAME" \
             --notes-file notes.md \
             --generate-notes
