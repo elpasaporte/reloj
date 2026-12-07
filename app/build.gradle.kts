@@ -7,10 +7,11 @@ plugins {
 
 /**
  * Release signing material, from a gitignored `keystore.properties` at the repo
- * root. It must be pasaporte-android's key: the Data Layer only delivers messages
- * between apps with the same application id and the same certificate. Without
- * it the release build falls back to the debug key, which is only good for
- * checking that R8 keeps what the app needs.
+ * root or, in CI, from the environment (the same variables as pasaporte-android's
+ * release workflow). It must be pasaporte-android's key: the Data Layer only
+ * delivers messages between apps with the same application id and the same
+ * certificate. Without it the release build falls back to the debug key, which
+ * is only good for checking that R8 keeps what the app needs.
  */
 val keystoreProperties =
     Properties().apply {
@@ -21,23 +22,29 @@ val keystoreProperties =
             ?.let { load(it.reader()) }
     }
 
+fun signingValue(
+    property: String,
+    environment: String,
+): String? = keystoreProperties.getProperty(property) ?: providers.environmentVariable(environment).orNull
+
 android {
     namespace = "me.parham1995.reloj"
 
     defaultConfig {
         // pasaporte-android's id, not the namespace: see keystoreProperties above.
         applicationId = "me.parham1995.passwords"
-        versionCode = 100
+        // pasaporte-android's scheme plus 1,000,000,000, so tienda lists the watch build above every phone build.
+        versionCode = 1000000100
         versionName = "0.1.0"
     }
 
     signingConfigs {
-        keystoreProperties.getProperty("storeFile")?.let { store ->
+        signingValue("storeFile", "PASSWORDS_KEYSTORE")?.let { store ->
             create("release") {
                 storeFile = rootProject.file(store)
-                storePassword = keystoreProperties.getProperty("storePassword")
-                keyAlias = keystoreProperties.getProperty("keyAlias")
-                keyPassword = keystoreProperties.getProperty("keyPassword")
+                storePassword = signingValue("storePassword", "PASSWORDS_KEYSTORE_PASSWORD")
+                keyAlias = signingValue("keyAlias", "PASSWORDS_KEY_ALIAS")
+                keyPassword = signingValue("keyPassword", "PASSWORDS_KEY_PASSWORD")
             }
         }
     }

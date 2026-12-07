@@ -72,6 +72,19 @@ logs:
 wipe:
     adb shell pm clear {{ APPLICATION_ID }}
 
+# set the release version (e.g. `just bump 0.2.0`); the code is pasaporte-android's plus 1,000,000,000
+bump version:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    code=$(echo "{{ version }}" | awk -F. '{ printf "%d", 1000000000 + $1 * 10000 + $2 * 100 + $3 }')
+    perl -pi -e "s/versionCode = \d+/versionCode = $code/" app/build.gradle.kts
+    perl -pi -e 's/versionName = "[^"]*"/versionName = "{{ version }}"/' app/build.gradle.kts
+    echo "version {{ version }}, code $code"
+    echo
+    echo "next:"
+    echo "  1. git commit -am 'chore: release {{ version }}'"
+    echo "  2. git tag -a v{{ version }} -m 'v{{ version }}' && git push --follow-tags"
+
 # everything CI runs, the R8 release build included
 ci: lint test build release
 
