@@ -7,7 +7,7 @@ import com.google.android.gms.wearable.Wearable
 import kotlinx.coroutines.tasks.await
 import me.parham1995.reloj.totp.Protocol
 
-/** Asks passwords-droid to send its picked accounts again. False when no phone with it is reachable. */
+/** Asks pasaporte-android to send its picked accounts again. False when no phone with it is reachable. */
 suspend fun askPhone(context: Context): Boolean =
     try {
         val nodes =

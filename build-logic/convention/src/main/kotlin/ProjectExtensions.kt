@@ -12,7 +12,7 @@ internal object AndroidSdk {
     const val TARGET = 37
 
     /**
-     * API 34 is Wear OS 5. It is the same floor as passwords-droid, the phone
+     * API 34 is Wear OS 5. It is the same floor as pasaporte-android, the phone
      * app that sends the accounts, so both sides build against one set of
      * platform APIs.
      */

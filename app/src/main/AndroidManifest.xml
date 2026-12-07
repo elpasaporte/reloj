@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@android:style/Theme.DeviceDefault">
 
-        <!-- The accounts come from passwords-droid on the phone; alone, the watch has nothing to show. -->
+        <!-- The accounts come from pasaporte-android on the phone; alone, the watch has nothing to show. -->
         <meta-data
             android:name="com.google.android.wearable.standalone"
             android:value="false" />

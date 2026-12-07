@@ -7,7 +7,7 @@ plugins {
 
 /**
  * Release signing material, from a gitignored `keystore.properties` at the repo
- * root. It must be passwords-droid's key: the Data Layer only delivers messages
+ * root. It must be pasaporte-android's key: the Data Layer only delivers messages
  * between apps with the same application id and the same certificate. Without
  * it the release build falls back to the debug key, which is only good for
  * checking that R8 keeps what the app needs.
@@ -25,7 +25,7 @@ android {
     namespace = "me.parham1995.reloj"
 
     defaultConfig {
-        // passwords-droid's id, not the namespace: see keystoreProperties above.
+        // pasaporte-android's id, not the namespace: see keystoreProperties above.
         applicationId = "me.parham1995.passwords"
         versionCode = 100
         versionName = "0.1.0"
@@ -44,7 +44,7 @@ android {
 
     buildTypes {
         debug {
-            // The same suffix as passwords-droid's debug build, so the two debug builds talk to each other.
+            // The same suffix as pasaporte-android's debug build, so the two debug builds talk to each other.
             applicationIdSuffix = ".debug"
         }
         release {

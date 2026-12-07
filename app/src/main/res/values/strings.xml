@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Reloj</string>
     <string name="codes">Codes</string>
-    <string name="empty">No codes yet. Pick them in passwords-droid on the phone.</string>
+    <string name="empty">No codes yet. Pick them in Pasaporte on the phone.</string>
     <string name="ask_phone">Ask phone</string>
     <string name="asked">Asked the phone to send the codes.</string>
     <string name="phone_unreachable">The phone is not reachable.</string>

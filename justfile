@@ -4,7 +4,7 @@
 export JAVA_HOME := env_var_or_default("JAVA_HOME", "/opt/homebrew/opt/openjdk@17")
 export ANDROID_HOME := env_var_or_default("ANDROID_HOME", "/opt/homebrew/share/android-commandlinetools")
 
-# The debug build carries passwords-droid's debug suffix, so the two debug builds talk to each other.
+# The debug build carries pasaporte-android's debug suffix, so the two debug builds talk to each other.
 APPLICATION_ID := "me.parham1995.passwords.debug"
 
 default:
