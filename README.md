@@ -28,7 +28,7 @@ The Data Layer delivers messages only between apps with the **same application i
 | Capability | Advertised by | Used to |
 | --- | --- | --- |
 | `reloj_watch` | the watch app (`res/values/wear.xml`) | find the watches to send to |
-| `reloj_phone` | pasaporte-android (branch `feat/reloj-sender`) | find the phone that answers a request |
+| `reloj_phone` | pasaporte-android | find the phone that answers a request |
 
 The accounts payload:
 
@@ -45,7 +45,7 @@ The accounts payload:
 What the sender should do:
 
 1. Let the user pick the accounts for the watch, and keep that choice on the phone.
-2. Find the watches with `CapabilityClient.getCapability("reloj_watch", FILTER_REACHABLE)` and send the payload to each node with `MessageClient.sendMessage(node.id, "/reloj/v1/accounts", bytes)`. Prefer nodes with `isNearby`: a node that is not nearby is reached through Google's cloud.
+2. Find the watches with `CapabilityClient.getCapability("reloj_watch", FILTER_REACHABLE)` and send the payload to each node with `MessageClient.sendMessage(node.id, "/reloj/v1/accounts", bytes)`. Send only to nodes with `isNearby`: a node that is not nearby is reached through Google's cloud, and the payload holds TOTP secrets.
 3. Send again after the choice changes, after an entry with a picked account changes, and when a `/reloj/v1/request` message arrives. Send an empty list when the user turns the watch off.
 4. Advertise `reloj_phone` and listen for `/reloj/v1/request` in a `WearableListenerService`.
 
