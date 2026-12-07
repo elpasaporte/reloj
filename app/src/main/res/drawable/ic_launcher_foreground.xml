@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A countdown ring three quarters full around a clock hand: a code and the time it has left. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M54,32 A22,22 0 1,1 32,54"
+        android:strokeWidth="6"
+        android:strokeColor="#FFF2C14E"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M54,42 L54,54 L62,60"
+        android:strokeWidth="5"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

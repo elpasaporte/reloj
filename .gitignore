@@ -1,0 +1,26 @@
+# Android / Gradle
+*.iml
+.gradle/
+build/
+local.properties
+.cxx/
+release/
+
+# Signing material never belongs in this repository.
+*.jks
+*.keystore
+keystore.properties
+
+# Nor does anything from a real password store. Tests make their own accounts.
+*.gpg
+*.asc
+*.sealed
+
+# IDE
+.idea/
+.kotlin/
+captures/
+*.hprof
+
+# macOS
+.DS_Store

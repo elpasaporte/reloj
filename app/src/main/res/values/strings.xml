@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Reloj</string>
+    <string name="codes">Codes</string>
+    <string name="empty">No codes yet. Pick them in passwords-droid on the phone.</string>
+    <string name="ask_phone">Ask phone</string>
+    <string name="asked">Asked the phone to send the codes.</string>
+    <string name="phone_unreachable">The phone is not reachable.</string>
+    <plurals name="seconds_left">
+        <item quantity="one">%1$d second left</item>
+        <item quantity="other">%1$d seconds left</item>
+    </plurals>
+</resources>

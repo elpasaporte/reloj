@@ -1,0 +1,27 @@
+# CLAUDE.md
+
+Guidance for Claude Code working in this repository.
+
+## What this is
+
+A Wear OS app that shows TOTP codes. passwords-droid on the phone sends the `otpauth://` URIs the user picked over the Wearable Data Layer; the watch seals them with a Keystore key. The protocol is in the README's "Protocol" section, and its names are in `core/totp/.../Accounts.kt`.
+
+The build setup is copied from [passwords-droid](https://github.com/elpasaporte/passwords-droid): JDK 17 only, AGP 9 built-in Kotlin, never apply `org.jetbrains.kotlin.android`, warnings are errors, the SDK levels only in `build-logic/convention/src/main/kotlin/ProjectExtensions.kt` (and the `justfile`, README when they change).
+
+## Commands — always `just`
+
+```bash
+just ci     # ktlint, android lint, tests, debug and release builds
+just test
+just fmt
+```
+
+## Rules that matter
+
+- **The application id is passwords-droid's**, `me.parham1995.passwords` (debug: `.debug`), and the release key must be passwords-droid's. The Data Layer drops messages between apps whose id or certificate differ. The namespace and Kotlin package stay `me.parham1995.reloj`.
+- **The protocol is a contract with another repository.** Change a path, a capability or the payload only together with the README section and with a new `Protocol.VERSION`; passwords-droid sends it.
+- **A list is taken whole or not at all.** `AccountsPayload.decode` refuses the payload if one account is bad; do not add a "skip the bad ones" fallback.
+- **The watch never writes to the store** and has no HOTP.
+- **Secrets stay sealed.** Accounts are written only through `AccountStore` with a `SecretBox`; plain bytes are wiped after use; `Account.toString` never prints the URI. No logging of a payload. Tests pass a fake box because Robolectric has no AndroidKeyStore.
+- **Keep Android out of `core/totp`.** Robolectric runs at SDK 34 (`app/src/test/resources/robolectric.properties`).
+- **Public repository.** Never commit a key, a real secret or URI, a keystore, or a log from a real watch.
