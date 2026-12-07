@@ -28,7 +28,7 @@ The Data Layer delivers messages only between apps with the **same application i
 | Capability | Advertised by | Used to |
 | --- | --- | --- |
 | `reloj_watch` | the watch app (`res/values/wear.xml`) | find the watches to send to |
-| `reloj_phone` | passwords-droid (to be added) | find the phone that answers a request |
+| `reloj_phone` | passwords-droid (branch `feat/reloj-sender`) | find the phone that answers a request |
 
 The accounts payload:
 
