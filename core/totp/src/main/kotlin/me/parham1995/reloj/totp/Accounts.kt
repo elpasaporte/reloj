@@ -5,7 +5,7 @@ import kotlinx.serialization.json.Json
 
 /**
  * The names the phone and the watch agree on in the Wearable Data Layer. The
- * README's "Protocol" section describes them for the sender's side; change both
+ * file `docs/protocol.md` describes them for the sender's side; change both
  * together.
  */
 object Protocol {
