@@ -2,7 +2,7 @@
 
 This file is the contract for the sender in pasaporte-android. The names are in `core/totp/src/main/kotlin/me/parham1995/reloj/totp/Accounts.kt` (`Protocol`, `AccountsPayload`); change both sides together.
 
-The Data Layer delivers messages only between apps with the **same application id and the same signing certificate**. The watch app therefore uses pasaporte-android's application id, `me.parham1995.passwords` (`.debug` for debug builds), and its release build must be signed with pasaporte-android's release key. The Kotlin package is `me.parham1995.reloj`.
+The Data Layer delivers messages only between apps with the **same application id and the same signing certificate**. The watch app therefore uses pasaporte-android's application id, `me.parham1995.passwords` (`.debug` for debug builds), and its release build must be signed with pasaporte-android's release key. Google signs the installs from Google Play with a key of its own, so both apps must come from Google Play, or both from GitHub or tienda. The Kotlin package is `me.parham1995.reloj`.
 
 | Direction | Client | Path | Payload |
 | --- | --- | --- | --- |

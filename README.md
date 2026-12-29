@@ -6,7 +6,7 @@ It is part of [elpasaporte](https://github.com/elpasaporte), the tools that brin
 
 ## Status
 
-The newest release is [v0.1.1](https://github.com/elpasaporte/reloj/releases). It runs on Wear OS 5 and newer.
+The newest release is [v0.1.2](https://github.com/elpasaporte/reloj/releases). It runs on Wear OS 5 and newer.
 
 ## What it does
 
