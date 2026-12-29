@@ -20,7 +20,7 @@ just fmt
 
 - **The application id is pasaporte-android's**, `me.parham1995.passwords` (debug: `.debug`), and the release key must be pasaporte-android's. The Data Layer drops messages between apps whose id or certificate differ. The namespace and Kotlin package stay `me.parham1995.reloj`.
 - **The version code is pasaporte-android's plus 1,000,000,000** (`just bump` computes it). tienda fails its run when a watch build is not above every phone build.
-- **A release needs pasaporte-android's key.** The release workflow pins its certificate's SHA-256 (the one in tienda's `AllowedAPKSigningKeys`) and refuses an APK or a bundle (`.aab`, for Google Play) signed with any other.
+- **A release needs pasaporte-android's key.** The release workflow pins its certificate's SHA-256 (the one in tienda's `AllowedAPKSigningKeys`) and refuses an APK or a bundle (`.aab`, for Google Play) signed with any other. The key was made on 2026-12-29, after the first one leaked; `signing/pasaporte.lineage`, the same file as in pasaporte-android, lets Android update an older release in place. On Google Play the key is only the upload key, so the phone and the watch must get their apps from the same place.
 - **The protocol is a contract with another repository.** Change a path, a capability or the payload only together with `docs/protocol.md` and with a new `Protocol.VERSION`; pasaporte-android sends it.
 - **A list is taken whole or not at all.** `AccountsPayload.decode` refuses the payload if one account is bad; do not add a "skip the bad ones" fallback.
 - **The watch never writes to the store** and has no HOTP.

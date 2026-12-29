@@ -34,8 +34,8 @@ android {
         // pasaporte-android's id, not the namespace: see keystoreProperties above.
         applicationId = "me.parham1995.passwords"
         // pasaporte-android's scheme plus 1,000,000,000, so tienda lists the watch build above every phone build.
-        versionCode = 1000000101
-        versionName = "0.1.1"
+        versionCode = 1000000102
+        versionName = "0.1.2"
     }
 
     signingConfigs {
