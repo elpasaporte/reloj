@@ -1,35 +1,55 @@
 # reloj
 
-*Reloj* is Spanish for "watch". It is a Wear OS app that shows the TOTP codes of a [gopass](https://github.com/gopasspw/gopass) password store on the wrist, with a ring that counts down to the next code.
+<p align="center">
+  <img src=".github/assets/banner.webp" alt="reloj: a panda shows a big round watch with a countdown ring" width="880">
+</p>
 
-It is part of [elpasaporte](https://github.com/elpasaporte), the tools that bring one gopass store to every device. The watch never sees the store: [pasaporte-android](https://github.com/elpasaporte/pasaporte-android), the Android client on the phone, sends only the `otpauth://` URIs that the user picks, over the Wearable Data Layer. The watch keeps them sealed with an Android Keystore key.
+<p align="center">
+  <a href="https://github.com/elpasaporte/reloj/actions/workflows/ci.yaml"><img src="https://img.shields.io/github/actions/workflow/status/elpasaporte/reloj/ci.yaml?branch=main&style=flat-square&label=ci" alt="ci"></a>
+  <a href="https://github.com/elpasaporte/reloj/releases/latest"><img src="https://img.shields.io/github/v/release/elpasaporte/reloj?style=flat-square&color=0891b2" alt="release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6366f1?style=flat-square" alt="license"></a>
+  <a href="https://elpasaporte.github.io"><img src="https://img.shields.io/badge/part_of-El_Pasaporte-312e81?style=flat-square" alt="El Pasaporte"></a>
+</p>
 
-## Status
+*Reloj* is Spanish for "watch". reloj shows your one-time codes on a Wear OS watch, with a ring that counts down to the next code.
 
-The newest release is [v0.1.2](https://github.com/elpasaporte/reloj/releases). It runs on Wear OS 5 and newer.
+- ⌚ **On your wrist**: each account with its code in two halves, `123 456`, and the seconds left.
+- 🔒 **Sealed**: the accounts are encrypted with a key that never leaves the watch.
+- 🙈 **No screenshots**, no backup, and no preview in the recent apps.
+- 📱 **You choose** which accounts go to the watch. It never sees your passwords.
 
-## What it does
+It is part of [El Pasaporte](https://github.com/elpasaporte), the tools around one [gopass](https://github.com/gopasspw/gopass) password store.
 
-- Shows a list of the picked accounts, each with its current code (split in two halves, `123 456`) and a countdown ring with the seconds left.
-- Reads RFC 6238 TOTP with SHA-1, SHA-256 and SHA-512, 6 to 9 digits and any period, from standard `otpauth://totp/` URIs.
-- Keeps the accounts in one file in the app's no-backup folder, sealed with AES-256-GCM by a key that never leaves the watch's Keystore. Backup and device transfer are off.
-- Blocks screenshots and the recents preview (`FLAG_SECURE`).
-- Has an "Ask phone" button that asks pasaporte-android to send the accounts again.
+```mermaid
+flowchart LR
+  S[(your store)] --> P[pasaporte-android]
+  P -->|only the codes you pick| W[reloj on the watch]
+  W -. Ask phone .-> P
+  classDef own fill:#6366f1,stroke:#312e81,color:#fff
+  classDef store fill:#0891b2,stroke:#164e63,color:#fff
+  class P,W own
+  class S store
+```
 
-It has no HOTP: a counter must be written back to the store after every use, and the watch never writes.
+## 📦 Install
 
-## Install
+You need a watch with Wear OS 5 or newer, and [pasaporte-android](https://github.com/elpasaporte/pasaporte-android) on the phone.
 
 - **F-Droid**: add [tienda](https://github.com/elpasaporte/tienda), the El Pasaporte F-Droid repository, to a client on the watch. The app is listed as "Pasaporte"; on the watch it installs reloj.
 - **APK**: download `reloj-X.Y.Z.apk` from the [releases](https://github.com/elpasaporte/reloj/releases) and install it with `adb install`.
 
-## Use
+## 🚀 Use
 
-On the phone, open pasaporte-android's **Settings → Watch**, pick the entries, and send them. The codes show on the watch. "Ask phone" on the watch makes the phone show a notification; unlock the phone and send again.
+1. On the phone, open **Settings → Watch** in pasaporte-android.
+2. Pick the entries, and send them. The codes show on the watch.
 
-The messages between the phone and the watch are in [docs/protocol.md](docs/protocol.md).
+To send them again, tap **Ask phone** on the watch. The phone shows a notification; unlock the phone and send.
 
-## Build
+## 🔢 Which codes it knows
+
+It reads standard `otpauth://totp/` URIs (RFC 6238) with SHA-1, SHA-256 and SHA-512, 6 to 9 digits and any period. It has no HOTP: a counter must be written back to the store after every use, and the watch never writes.
+
+## 🛠️ Development
 
 The toolchain is the one of [pasaporte-android](https://github.com/elpasaporte/pasaporte-android): AGP 9 with its built-in Kotlin, JDK 17, Compose for Wear OS (`androidx.wear.compose` Material 3), ktlint and Android lint with warnings as errors, and Robolectric for the app's JVM tests.
 
@@ -46,8 +66,8 @@ just install   # debug build onto the connected watch
 | `core/totp` | Kotlin JVM | RFC 6238, `otpauth://` parsing, the protocol and its payload codec |
 | `app` | Wear OS application | the Compose screen, the sealed store, the Data Layer listener |
 
-The release steps, the version codes and the SDK levels are in [docs/release.md](docs/release.md).
+The messages between the phone and the watch are in [docs/protocol.md](docs/protocol.md). The release steps, the version codes and the SDK levels are in [docs/release.md](docs/release.md).
 
 ## License
 
-[MIT](LICENSE).
+[MIT](LICENSE). The illustration in the banner was made with an image model.
